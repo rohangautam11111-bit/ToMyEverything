@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ToMyEverything 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    color: white;
+    overflow: hidden;
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box {
+    background: rgba(255,255,255,0.15);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    max-width: 600px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4b5c;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ❤️ Floating Hearts */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.7);
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Music -->
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<!-- 🔐 Password Screen -->
+<div class="screen" id="login">
+    <div class="box">
+        <h2>💖 A little question...</h2>
+        <p>Only you know the answer</p>
+        <input type="password" id="pass" placeholder="Enter password"><br>
+        <button onclick="checkPass()">Enter</button>
+    </div>
+</div>
+
+<!-- 🎶 Start Screen -->
+<div class="screen hidden" id="start">
+    <div class="box">
+        <h2>Hey ❤️</h2>
+        <p>Tap below… I made something just for you</p>
+        <button onclick="startLove()">Start 💖</button>
+    </div>
+</div>
+
+<!-- 💬 Main Content -->
+<div class="screen hidden" id="main">
+    <div class="box">
+        <h2 id="text"></h2>
+        <button onclick="nextText()">Next ➡️</button>
+    </div>
+</div>
+
+<script>
+
+// 👉 CHANGE THESE
+const password = "1234"; // change password
+const herName = "My Love"; // change name
+
+// 💬 Messages
+const messages = [
+"Who are you?",
+"Maybe a friend?",
+"Maybe someone special?",
+"No… none of that fits…",
+"You are my world 💖",
+
+"What are you to me?",
+"My happiness?",
+"My future?",
+"My dream?",
+"No… you are more than everything 🌍",
+
+"When do I love you?",
+"In the morning?",
+"At night?",
+"Sometimes?",
+"No… I love you every second ❤️",
+
+herName + "...",
+"You are my morning 🌅",
+"You are my night 🌙",
+"You are my life 💓",
+"You are my princess 👑",
+"You are my everything 💞"
+];
+
+let i = 0;
+
+// 🔐 Check password
+function checkPass() {
+    const input = document.getElementById("pass").value;
+    if (input === password) {
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("start").classList.remove("hidden");
+    } else {
+        alert("Hmm… that's not right 😏");
+    }
+}
+
+// 🎵 Start experience
+function startLove() {
+    document.getElementById("music").play();
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("main").classList.remove("hidden");
+    showText();
+    createHearts();
+}
+
+// 💬 Typing effect
+function showText() {
+    let txt = messages[i];
+    let j = 0;
+    let speed = 40;
+    document.getElementById("text").innerHTML = "";
+
+    let interval = setInterval(() => {
+        document.getElementById("text").innerHTML += txt.charAt(j);
+        j++;
+        if (j >= txt.length) clearInterval(interval);
+    }, speed);
+}
+
+// ➡️ Next message
+function nextText() {
+    i++;
+    if (i < messages.length) {
+        showText();
+    } else {
+        alert("I love you more than anything ❤️");
+    }
+}
+
+// ❤️ Floating hearts generator
+function createHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+
+</script>
+
+</body>
+</html>
